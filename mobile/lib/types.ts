@@ -64,3 +64,24 @@ export interface GiftSelection {
   remaining: number;
   finalizedAt: string | null;
 }
+
+export interface ShippingAddress {
+  recipientName: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  country: string;
+}
+
+export interface FinalizeResponse {
+  voucher: Voucher;
+  order: {
+    id: string;
+    status: string;
+    coreItemCount: number;
+    marketplaceItemCount: number;
+  };
+  refund: { id: string; amount: number } | null;
+}
