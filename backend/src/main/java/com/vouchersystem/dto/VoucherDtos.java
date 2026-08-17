@@ -3,6 +3,7 @@ package com.vouchersystem.dto;
 import com.vouchersystem.model.ShipTo;
 import com.vouchersystem.model.Voucher;
 import com.vouchersystem.model.VoucherStatus;
+import com.vouchersystem.util.Money;
 
 import java.time.Instant;
 
@@ -27,8 +28,8 @@ public class VoucherDtos {
                     v.getGiverId(),
                     v.getRecipientId(),
                     v.getRecipientContact(),
-                    v.getBudgetAmount(),
-                    v.getSpentAmount(),
+                    Money.round(v.getBudgetAmount()),
+                    Money.round(v.getSpentAmount()),
                     v.getStatus(),
                     v.getShipToDefault(),
                     v.getShipToFinal(),

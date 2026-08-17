@@ -32,3 +32,35 @@ export interface AuthResponse {
   token: string;
   user: AuthUser;
 }
+
+export type ProductSource = 'CORE_CATALOG' | 'MARKETPLACE';
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string | null;
+  price: number;
+  imageUrl: string | null;
+  category: string | null;
+  source: ProductSource;
+  stockQuantity: number | null;
+}
+
+export interface LineItem {
+  productId: string;
+  source: ProductSource;
+  name: string;
+  price: number;
+  quantity: number;
+  subtotal: number;
+}
+
+export interface GiftSelection {
+  id: string;
+  voucherId: string;
+  lineItems: LineItem[];
+  runningTotal: number;
+  budgetAmount: number;
+  remaining: number;
+  finalizedAt: string | null;
+}
